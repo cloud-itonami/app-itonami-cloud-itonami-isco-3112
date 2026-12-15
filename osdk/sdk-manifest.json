@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-311-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco3112",
+  "ontologySha256": "74c708a992fb0ef5c157de50117c16e03fef9af77ef7e52ec52558405fb6bcec",
+  "ontologyMetadataSha256": "872de57865d17e6a899d19357dc0d23a5861bf043c1bc45e6074ed4f3328859f",
+  "sdkTreeSha256": "7a4fa918d272cb78388ab4b7f9191138588241237467795ce8c77d21ca573a9d",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "cebb7a66b6c49e5d197075e68821eb9441e2877b29d1917bf7ea4cf1bc5dd51e"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "752537d79431a9e8dc626e24c3bb66041408b020f0d48a02952649b279556a41"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "131c6dbb47e044c4c86caac41ba931d70a1eb4bc4d460f086011f2b3de08cb40"
+    },
+    {
+      "path": "sdk/ontology/actions/approveSiteAccess.ts",
+      "sha256": "65960eb91e248eb314c6790348603f39de3f64db6d5d4c5ff88b0b39e14f04d9"
+    },
+    {
+      "path": "sdk/ontology/actions/calibrateSurveyRobot.ts",
+      "sha256": "7c5d38fb9f33b2d81ba3178ef31439c4707f4c920312231dc37905fe4369d8ad"
+    },
+    {
+      "path": "sdk/ontology/actions/completeInspectionLedger.ts",
+      "sha256": "9e1315c728451d471d286222e10e73f67451ad2de91800ffce02c104c123862f"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateStructuralConcern.ts",
+      "sha256": "3f99caf0ec999faa28b80b0646ada4d03a9c6d4f35f1e75ebfaa86ce21eff474"
+    },
+    {
+      "path": "sdk/ontology/actions/logSafetyObservation.ts",
+      "sha256": "174f763769711cbe75ba68b8ab457eab91838b964ff6672f1e2a3344d7f88a3f"
+    },
+    {
+      "path": "sdk/ontology/actions/registerSurveySite.ts",
+      "sha256": "bc7c2e22dbac5f8e8e5c6fe8d5c0909504b8554d80a704303cd7dd6b8a78dd50"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "d7bbdfb202e29df3131a722440dc71244c554de3279e1c2b8c172a62a47d15ac"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "ff58d96094869e3436915d6ea999272916979f1232bfe3446f52fa2fde854e6a"
+    },
+    {
+      "path": "sdk/ontology/objects/FieldSurveyRecord.ts",
+      "sha256": "cc5784b9e6104896922997eeeb6cf43437b357e8ce9e6073854b4767aa06c37f"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorApproval.ts",
+      "sha256": "8612f77158c70dbc28b33d88068311231f2abe37ff60669489a5ab6661c7a8fc"
+    },
+    {
+      "path": "sdk/ontology/objects/InspectionLedger.ts",
+      "sha256": "3517b5eac060e26ee195773ef53dee71ddf70c1c8cf5024d01e1984a068fd125"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyLogEntry.ts",
+      "sha256": "6c7165247ad5f3abe8a1c4d6cfa591e9b8012fafa0e4c97b6488cf6a84b310f4"
+    },
+    {
+      "path": "sdk/ontology/objects/SurveyRobot.ts",
+      "sha256": "f2cbe740072e22223c3fca5ccc20f51a02a3e58f374bcfa3127ac53d0c187849"
+    },
+    {
+      "path": "sdk/ontology/objects/SurveySite.ts",
+      "sha256": "13e2d2fd2b803d36f8836618850881e875fc1907fb624268d60678db0e327186"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
