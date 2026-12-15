@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-3112
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.civengsurveyisco3112.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-3112")
+  (:iri-base "https://itonami.cloud/ns/civeng-survey-isco-3112#")
+
+  (class :civeng-survey-isco-3112/SurveySite
+    (:extends [:kotoba/Resource])
+    (:implements [:civeng-survey-isco-3112/DomainGovernedArtifact])
+    (:primary-key :civeng-survey-isco-3112/siteId)
+    (:required [:civeng-survey-isco-3112/siteId :civeng-survey-isco-3112/siteName :civeng-survey-isco-3112/latitude :civeng-survey-isco-3112/longitude :civeng-survey-isco-3112/isActive :civeng-survey-isco-3112/lastSurveyDate])
+    (:invariant "No action with category 'structural-concern' or 'site-access' may proceed without a corresponding GovernorApproval where isApproved is true.")
+    (:meaning "Enforces that high-risk and safety-critical actions require human sign-off before execution."))
+
+  (class :civeng-survey-isco-3112/FieldSurveyRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:civeng-survey-isco-3112/DomainGovernedArtifact])
+    (:primary-key :civeng-survey-isco-3112/recordId)
+    (:required [:civeng-survey-isco-3112/recordId :civeng-survey-isco-3112/measurementType :civeng-survey-isco-3112/measuredValue :civeng-survey-isco-3112/unitOfMeasure :civeng-survey-isco-3112/capturedAt :civeng-survey-isco-3112/robotId :civeng-survey-isco-3112/siteId])
+    (:invariant "A RobotActor may only propose actions on SurveySites where isActive is true and the associated SurveyRobot isOperational is true.")
+    (:meaning "Represents the autonomous field-survey robot that proposes actions under governor oversight."))
+
+  (class :civeng-survey-isco-3112/SafetyLogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:civeng-survey-isco-3112/DomainGovernedArtifact])
+    (:primary-key :civeng-survey-isco-3112/logEntryId)
+    (:required [:civeng-survey-isco-3112/logEntryId :civeng-survey-isco-3112/severityLevel :civeng-survey-isco-3112/description :civeng-survey-isco-3112/occurredAt :civeng-survey-isco-3112/isResolved :civeng-survey-isco-3112/siteId])
+    (:invariant "Every SafetyLogEntry with severityLevel 'critical' must have a linked GovernorApproval before the associated site can resume operations.")
+    (:meaning "Ensures all safety-critical observations are tracked and resolved within the audit ledger."))
+
+  (class :civeng-survey-isco-3112/InspectionLedger
+    (:extends [:kotoba/Resource])
+    (:implements [:civeng-survey-isco-3112/DomainGovernedArtifact])
+    (:primary-key :civeng-survey-isco-3112/ledgerEntryId)
+    (:required [:civeng-survey-isco-3112/ledgerEntryId :civeng-survey-isco-3112/inspectionType :civeng-survey-isco-3112/resultStatus :civeng-survey-isco-3112/inspectedAt :civeng-survey-isco-3112/notes :civeng-survey-isco-3112/siteId])
+    (:invariant "Every FieldSurveyRecord must be linked to exactly one SurveySite and exactly one SurveyRobot; orphaned records are invalid.")
+    (:meaning "Guarantees traceability of every field measurement back to the capturing robot and site."))
+
+  (class :civeng-survey-isco-3112/GovernorApproval
+    (:extends [:kotoba/Resource])
+    (:implements [:civeng-survey-isco-3112/DomainGovernedArtifact])
+    (:primary-key :civeng-survey-isco-3112/approvalId)
+    (:required [:civeng-survey-isco-3112/approvalId :civeng-survey-isco-3112/actionCategory :civeng-survey-isco-3112/approvedBy :civeng-survey-isco-3112/approvedAt :civeng-survey-isco-3112/isApproved :civeng-survey-isco-3112/logEntryId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A human sign-off record for high-risk or safety-critical actions gated by the Civil Engineering Governor."))
+
+  (class :civeng-survey-isco-3112/SurveyRobot
+    (:extends [:kotoba/Resource])
+    (:implements [:civeng-survey-isco-3112/DomainGovernedArtifact])
+    (:primary-key :civeng-survey-isco-3112/robotId)
+    (:required [:civeng-survey-isco-3112/robotId :civeng-survey-isco-3112/robotModel :civeng-survey-isco-3112/batteryLevel :civeng-survey-isco-3112/isOperational :civeng-survey-isco-3112/lastCalibration])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An autonomous field-survey robot that performs data collection under governor-gated actor control."))
+
+  (relation :civeng-survey-isco-3112/siteHasSurveyRecords
+    (:from :civeng-survey-isco-3112/SurveySite)
+    (:to :civeng-survey-isco-3112/FieldSurveyRecord)
+    (:foreign-key :civeng-survey-isco-3112/siteId))
+
+  (relation :civeng-survey-isco-3112/siteHasSafetyEntries
+    (:from :civeng-survey-isco-3112/SurveySite)
+    (:to :civeng-survey-isco-3112/SafetyLogEntry)
+    (:foreign-key :civeng-survey-isco-3112/siteId))
+
+  (relation :civeng-survey-isco-3112/siteHasInspections
+    (:from :civeng-survey-isco-3112/SurveySite)
+    (:to :civeng-survey-isco-3112/InspectionLedger)
+    (:foreign-key :civeng-survey-isco-3112/siteId))
+
+  (relation :civeng-survey-isco-3112/robotCapturedRecord
+    (:from :civeng-survey-isco-3112/SurveyRobot)
+    (:to :civeng-survey-isco-3112/FieldSurveyRecord)
+    (:foreign-key :civeng-survey-isco-3112/robotId))
+
+  (relation :civeng-survey-isco-3112/safetyEntryRequiresApproval
+    (:from :civeng-survey-isco-3112/SafetyLogEntry)
+    (:to :civeng-survey-isco-3112/GovernorApproval)
+    (:foreign-key :civeng-survey-isco-3112/logEntryId))
+
+  (action :civeng-survey-isco-3112/register-survey-site
+    (:target :civeng-survey-isco-3112/SurveySite)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new civil-engineering site for field-survey operations."))
+
+  (action :civeng-survey-isco-3112/log-safety-observation
+    (:target :civeng-survey-isco-3112/SafetyLogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a safety-related observation or incident at a survey site."))
+
+  (action :civeng-survey-isco-3112/escalate-structural-concern
+    (:target :civeng-survey-isco-3112/SafetyLogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flag a safety entry as requiring human governor sign-off for structural concern."))
+
+  (action :civeng-survey-isco-3112/approve-site-access
+    (:target :civeng-survey-isco-3112/GovernorApproval)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a human governor decision on site access approval."))
+
+  (action :civeng-survey-isco-3112/calibrate-survey-robot
+    (:target :civeng-survey-isco-3112/SurveyRobot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update the last calibration timestamp for a field-survey robot."))
+
+  (action :civeng-survey-isco-3112/complete-inspection-ledger
+    (:target :civeng-survey-isco-3112/InspectionLedger)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalize an inspection ledger entry with result status and notes."))
+
+)
