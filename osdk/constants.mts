@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-3112" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-311-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.civengsurveyisco3112" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco3112" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco3112" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Civil Engineering Survey Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for field-survey robot operations, site inspection, and structural safety management under ISCO-08 3112 (Civil Engineering Technicians)." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/civeng-survey-isco-3112-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-3112 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-3112: cloud-itonami-isco-3112" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco3112ToRepositoryAnchor",
+    "fromObject": "Isco3112SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco3112ToCanonicalParent",
+    "fromObject": "Isco3112SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-3112-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "SurveySite": "siteId",
-  "FieldSurveyRecord": "recordId",
-  "SafetyLogEntry": "logEntryId",
-  "InspectionLedger": "ledgerEntryId",
-  "GovernorApproval": "approvalId",
-  "SurveyRobot": "robotId"
+  "Isco3112SchemeEntry": "schemeEntryId",
+  "Isco3112ConceptNode": "conceptNodeId",
+  "Isco3112CrosswalkEdge": "crosswalkEdgeId",
+  "Isco3112Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-survey-site": {
-    "objectType": "SurveySite",
-    "primaryKey": "siteId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco3112SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "log-safety-observation": {
-    "objectType": "SafetyLogEntry",
-    "primaryKey": "logEntryId"
+  "register-concept-node": {
+    "objectType": "Isco3112ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "escalate-structural-concern": {
-    "objectType": "SafetyLogEntry",
-    "primaryKey": "logEntryId"
-  },
-  "approve-site-access": {
-    "objectType": "GovernorApproval",
-    "primaryKey": "approvalId"
-  },
-  "calibrate-survey-robot": {
-    "objectType": "SurveyRobot",
-    "primaryKey": "robotId"
-  },
-  "complete-inspection-ledger": {
-    "objectType": "InspectionLedger",
-    "primaryKey": "ledgerEntryId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco3112CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

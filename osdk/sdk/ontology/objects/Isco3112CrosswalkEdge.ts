@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SurveySite } from './SurveySite.js';
-import type { SurveyRobot } from './SurveyRobot.js';
+import type { Isco3112ConceptNode } from './Isco3112ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FieldSurveyRecord {
+export namespace Isco3112CrosswalkEdge {
   export type PropertyKeys =
-    | 'capturedAt'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'measuredValue'
-    | 'measurementType'
-    | 'recordId'
-    | 'robotId'
-    | 'siteId'
-    | 'unitOfMeasure'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly capturingRobot: $SingleLinkAccessor<SurveyRobot>;
-    readonly parentSite: $SingleLinkAccessor<SurveySite>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco3112ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapturedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capturedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -71,39 +82,33 @@ export namespace FieldSurveyRecord {
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredValue'
+     *   display name: 'MappingRelation'
      */
-    readonly measuredValue: $PropType['double'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasurementType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly measurementType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recordId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly robotId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly siteId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'UnitOfMeasure'
-     */
-    readonly unitOfMeasure: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace FieldSurveyRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FieldSurveyRecord, FieldSurveyRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3112CrosswalkEdge, Isco3112CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FieldSurveyRecord.Props = keyof FieldSurveyRecord.Props,
-  > = $Osdk.Instance<FieldSurveyRecord, OPTIONS, K>;
+    K extends keyof Isco3112CrosswalkEdge.Props = keyof Isco3112CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco3112CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FieldSurveyRecord.Props = keyof FieldSurveyRecord.Props,
+    K extends keyof Isco3112CrosswalkEdge.Props = keyof Isco3112CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FieldSurveyRecord extends $ObjectTypeDefinition {
+export interface Isco3112CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FieldSurveyRecord';
-  primaryKeyApiName: 'recordId';
+  apiName: 'Isco3112CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FieldSurveyRecord.ObjectSet;
-    props: FieldSurveyRecord.Props;
-    linksType: FieldSurveyRecord.Links;
-    strictProps: FieldSurveyRecord.StrictProps;
-    requiredProps: 'recordId';
-    apiName: 'FieldSurveyRecord';
-    description: 'A single data record captured by the field-survey robot during site operations.';
-    displayName: 'Field Survey Record';
+    objectSet: Isco3112CrosswalkEdge.ObjectSet;
+    props: Isco3112CrosswalkEdge.Props;
+    linksType: Isco3112CrosswalkEdge.Links;
+    strictProps: Isco3112CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco3112CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-3112 concepts to external registries.';
+    displayName: 'ISCO-3112 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +160,42 @@ export interface FieldSurveyRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      capturingRobot: $ObjectMetadata.Link<SurveyRobot, false>;
-      parentSite: $ObjectMetadata.Link<SurveySite, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco3112ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'recordId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CapturedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      capturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,39 +217,33 @@ export interface FieldSurveyRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredValue'
+       *   display name: 'MappingRelation'
        */
-      measuredValue: $PropertyDef<'double', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasurementType'
+       *   display name: 'OntologyVerificationState'
        */
-      measurementType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordId'
+       *   display name: 'RepositoryAnchorId'
        */
-      recordId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotId'
+       *   display name: 'TargetConceptCode'
        */
-      robotId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteId'
+       *   display name: 'TargetSchemeCode'
        */
-      siteId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'UnitOfMeasure'
-       */
-      unitOfMeasure: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface FieldSurveyRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FieldSurveyRecord';
+    rid: 'ri.Isco3112CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'recordId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FieldSurveyRecord = {
+export const Isco3112CrosswalkEdge = {
   type: 'object',
-  apiName: 'FieldSurveyRecord',
+  apiName: 'Isco3112CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'recordId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FieldSurveyRecord',
+    rid: 'ri.Isco3112CrosswalkEdge',
   },
-} satisfies FieldSurveyRecord & { internalDoNotUseMetadata: { rid: string } } as FieldSurveyRecord;
+} satisfies Isco3112CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco3112CrosswalkEdge;
