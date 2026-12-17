@@ -1,6 +1,6 @@
-export { FieldSurveyRecord } from './objects/FieldSurveyRecord.js';
-export { GovernorApproval } from './objects/GovernorApproval.js';
-export { InspectionLedger } from './objects/InspectionLedger.js';
-export { SafetyLogEntry } from './objects/SafetyLogEntry.js';
-export { SurveyRobot } from './objects/SurveyRobot.js';
-export { SurveySite } from './objects/SurveySite.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco3112ConceptNode } from './objects/Isco3112ConceptNode.js';
+export { Isco3112CrosswalkEdge } from './objects/Isco3112CrosswalkEdge.js';
+export { Isco3112Receipt } from './objects/Isco3112Receipt.js';
+export { Isco3112SchemeEntry } from './objects/Isco3112SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

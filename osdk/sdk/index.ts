@@ -1,23 +1,16 @@
-export {
-  approveSiteAccess,
-  calibrateSurveyRobot,
-  completeInspectionLedger,
-  escalateStructuralConcern,
-  logSafetyObservation,
-  registerSurveySite,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  FieldSurveyRecord,
-  GovernorApproval,
-  InspectionLedger,
-  SafetyLogEntry,
-  SurveyRobot,
-  SurveySite,
+  RepositoryAnchor,
+  Isco3112ConceptNode,
+  Isco3112CrosswalkEdge,
+  Isco3112Receipt,
+  Isco3112SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
